@@ -6,7 +6,7 @@ Each module lives in its own folder and is submitted as a separate Pull Request.
 | Module | Folder | Status |
 |---|---|---|
 | Spring Boot | [`spring-boot`](spring-boot) | in progress |
-| gRPC | `grpc` | planned |
+| RPC Protocols and data formats (gRPC, Avro) | [`rpc-protocols`](rpc-protocols) | in progress |
 | Reactive Programming | `reactive-programming` | planned |
 | Security | `security` | planned |
 

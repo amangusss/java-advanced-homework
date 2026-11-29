@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package com.epam.homework.grpc;
+
+option java_multiple_files = true;
+option java_package = "com.epam.homework.grpc.api";
+option java_outer_classname = "PingProto";
+
+service PingService {
+  rpc Ping (PingRequest) returns (PingResponse);
+}
+
+message PingRequest {
+  string message = 1;
+}
+
+message PingResponse {
+  string message = 1;
+  // epoch millis
+  int64 timestamp = 2;
+}

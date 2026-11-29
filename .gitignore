@@ -29,3 +29,9 @@ Thumbs.db
 *.env
 .env*
 application-local.yml
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+rpc-protocols/task-01-grpc/python-client/generated/

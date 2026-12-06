@@ -11,17 +11,17 @@ public class EtlService {
 
     static final int BATCH_SIZE = 20;
 
-    private final RakutenClient client;
+    private final WikidataClient client;
     private final SportRepository repository;
 
-    public EtlService(RakutenClient client, SportRepository repository) {
+    public EtlService(WikidataClient client, SportRepository repository) {
         this.client = client;
         this.repository = repository;
     }
 
-    /** Extract (Rakuten) -> Transform (name -> Sport) -> Load (reactive repository). Skips names already stored. */
+    /** Extract (Wikidata) -> Transform (name -> Sport) -> Load (reactive repository). Skips names already stored. */
     Flux<Sport> pipeline() {
-        return client.fetchItemNames()
+        return client.fetchSportNames()
                 .distinct()
                 .map(Sport::ofName)
                 // prefetch 1: concatMap itself asks upstream for one element at a time

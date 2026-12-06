@@ -22,12 +22,13 @@ import reactor.test.StepVerifier;
 class EtlServiceTest {
 
     private static final String BODY = """
-            {"count": 4, "Items": [
-              {"Item": {"itemName": "Football"}},
-              {"Item": {"itemName": "  Tennis "}},
-              {"Item": {"itemName": "Football"}},
-              {"Item": {"itemName": ""}}
-            ]}""";
+            {"results": {"bindings": [
+              {"sport": {"value": "http://www.wikidata.org/entity/Q1"}, "sportLabel": {"value": "Football"}},
+              {"sport": {"value": "http://www.wikidata.org/entity/Q2"}, "sportLabel": {"value": "  Tennis "}},
+              {"sport": {"value": "http://www.wikidata.org/entity/Q3"}, "sportLabel": {"value": "Football"}},
+              {"sport": {"value": "http://www.wikidata.org/entity/Q4"}, "sportLabel": {"value": "Q4"}},
+              {"sport": {"value": "http://www.wikidata.org/entity/Q5"}, "sportLabel": {"value": ""}}
+            ]}}""";
 
     @Autowired
     SportRepository repository;
@@ -40,8 +41,8 @@ class EtlServiceTest {
                 .header("Content-Type", MediaType.APPLICATION_JSON_VALUE)
                 .body(BODY)
                 .build());
-        RakutenProperties properties = new RakutenProperties("http://localhost", "/search", "test-id", "sports", 30);
-        RakutenClient client = new RakutenClient(WebClient.builder().exchangeFunction(stub).build(), properties);
+        WikidataProperties properties = new WikidataProperties("http://localhost", "/sparql", "test", "SELECT 1");
+        WikidataClient client = new WikidataClient(WebClient.builder().exchangeFunction(stub).build(), properties);
         etlService = new EtlService(client, repository);
         repository.deleteAll().block();
     }

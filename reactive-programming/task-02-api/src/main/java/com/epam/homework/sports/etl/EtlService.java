@@ -12,17 +12,17 @@ public class EtlService {
 
     private static final Logger log = LoggerFactory.getLogger(EtlService.class);
 
-    private final RakutenClient client;
+    private final WikidataClient client;
     private final SportRepository repository;
 
-    public EtlService(RakutenClient client, SportRepository repository) {
+    public EtlService(WikidataClient client, SportRepository repository) {
         this.client = client;
         this.repository = repository;
     }
 
-    /** Extract (Rakuten) -> Transform (name -> Sport) -> Load (reactive repository). Skips names already stored. */
+    /** Extract (Wikidata) -> Transform (name -> Sport) -> Load (reactive repository). Skips names already stored. */
     public Flux<Sport> run() {
-        return client.fetchItemNames()
+        return client.fetchSportNames()
                 .distinct()
                 .map(Sport::ofName)
                 .concatMap(sport -> repository.existsByName(sport.name())

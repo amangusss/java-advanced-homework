@@ -7,11 +7,15 @@ spring:
     password: ""
 
 etl:
-  # run the ETL on startup; needs a Rakuten application id (free registration at webservice.rakuten.co.jp)
+  # run the ETL on startup; the Wikidata SPARQL endpoint is public, no key is needed
   enabled: true
-  rakuten:
-    base-url: https://app.rakuten.co.jp
-    path: /services/api/IchibaItem/Search/20220601
-    application-id: ${RAKUTEN_APPLICATION_ID:}
-    keyword: sports
-    hits: 30
+  wikidata:
+    base-url: https://query.wikidata.org
+    path: /sparql
+    user-agent: reactive-homework-etl/1.0
+    # Q31629 = "type of sport"
+    query: >-
+      SELECT ?sport ?sportLabel WHERE {
+        ?sport wdt:P31 wd:Q31629 .
+        SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+      } LIMIT 100

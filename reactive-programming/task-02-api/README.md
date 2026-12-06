@@ -21,27 +21,28 @@ curl "http://localhost:8080/api/v1/sport?q=foot"
 
 # ETL process (from Task 1)
 
-Reactive ETL: load items from the Rakuten Ichiba Item Search API and store them as sports through a reactive repository.
+Reactive ETL: load sports from the public Wikidata SPARQL endpoint and store them through a reactive repository.
 
 | Piece | What it is |
 |---|---|
 | `Sport` / `SportRepository` | data model `{ id: int, name: string }` and `ReactiveCrudRepository` (Spring Data R2DBC, H2 in-memory) |
-| `RakutenClient` | `WebClient` call, JSON parsed in the pipeline: `Mono<JsonNode>` -> `Flux<item>` -> `Flux<name>` |
+| `WikidataClient` | `WebClient` call, JSON parsed in the pipeline: `Mono<JsonNode>` -> `Flux<binding>` -> `Flux<name>` |
 | `EtlService` | extract -> transform -> load, `distinct()` names, skips names already in the DB |
 | `EtlSetup` | setup class, runs the ETL on startup (`etl.enabled=true`) |
 | `schema.sql` | creates the `sport` table (`name` is unique) |
 
 ## Run
 
-The Rakuten API needs an application id (free registration at https://webservice.rakuten.co.jp/):
-
 ```
-set RAKUTEN_APPLICATION_ID=<your id>
 mvn spring-boot:run
 ```
 
-Without the id the ETL is skipped with a warning. The item name (`itemName`) is used as the sport name; keyword,
-page size and endpoint are in `application.yml` (`etl.rakuten.*`).
+The ETL runs on startup against `https://query.wikidata.org/sparql` (no key needed, 100 sports of type "type of sport",
+English labels; entities without an English label are skipped). The query and endpoint are in `application.yml`
+(`etl.wikidata.*`).
+
+Rakuten Ichiba (named in the homework) was replaced because its API answered `503 Service Temporarily Unavailable`
+and needs a registration; the data model, repository and pipeline are the same.
 
 ## Test
 
@@ -49,7 +50,7 @@ page size and endpoint are in `application.yml` (`etl.rakuten.*`).
 mvn verify
 ```
 
-The tests replace the HTTP call with a stub `ExchangeFunction`, so no network or API key is needed.
+The tests replace the HTTP call with a stub `ExchangeFunction`, so no network is needed.
 
 ## Note
 

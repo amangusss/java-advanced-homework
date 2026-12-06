@@ -6,7 +6,6 @@ import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
-import org.springframework.util.StringUtils;
 
 /** Setup class: runs the ETL once on startup. */
 @Component
@@ -16,19 +15,13 @@ public class EtlSetup implements ApplicationRunner {
     private static final Logger log = LoggerFactory.getLogger(EtlSetup.class);
 
     private final EtlService etlService;
-    private final RakutenProperties properties;
 
-    public EtlSetup(EtlService etlService, RakutenProperties properties) {
+    public EtlSetup(EtlService etlService) {
         this.etlService = etlService;
-        this.properties = properties;
     }
 
     @Override
     public void run(ApplicationArguments args) {
-        if (!StringUtils.hasText(properties.applicationId())) {
-            log.warn("RAKUTEN_APPLICATION_ID is not set, ETL skipped");
-            return;
-        }
         etlService.run()
                 .doOnSuccess(count -> log.info("ETL finished, {} new sports saved", count))
                 .doOnError(e -> log.error("ETL failed", e))

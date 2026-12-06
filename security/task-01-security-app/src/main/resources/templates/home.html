@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+</head>
+<body>
+<h1>Welcome, <span th:text="${username}">user</span></h1>
+<ul>
+    <li><a th:href="@{/info}">/info</a> (VIEW_INFO)</li>
+    <li><a th:href="@{/admin}">/admin</a> (VIEW_ADMIN)</li>
+    <li><a th:href="@{/admin/blocked-users}">/admin/blocked-users</a> (VIEW_ADMIN)</li>
+    <li><a th:href="@{/about}">/about</a> (public)</li>
+</ul>
+<form method="post" th:action="@{/logout}">
+    <button type="submit">Log out</button>
+</form>
+</body>
+</html>

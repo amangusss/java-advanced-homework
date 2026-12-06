@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: security-app
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:security}
+    username: ${DB_USERNAME:security}
+    password: ${DB_PASSWORD:security}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+
+app:
+  security:
+    max-failed-attempts: 3
+    block-duration: 5m
+    # demo users are created on first start only when the table is empty
+    seed-demo-users: true

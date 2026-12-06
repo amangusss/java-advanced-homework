@@ -8,7 +8,7 @@ Each module lives in its own folder and is submitted as a separate Pull Request.
 | Spring Boot | [`spring-boot`](spring-boot) | in progress |
 | gRPC | `grpc` | planned |
 | Reactive Programming | `reactive-programming` | planned |
-| Security | `security` | planned |
+| Security | [`security`](security) | in progress |
 
 ## Conventions
 

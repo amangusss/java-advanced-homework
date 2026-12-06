@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: sports-backpressure
+  r2dbc:
+    url: r2dbc:h2:mem:///sports;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE
+    username: sa
+    password: ""
+
+etl:
+  # run the ETL on startup; the Wikidata SPARQL endpoint is public, no key is needed
+  enabled: true
+  wikidata:
+    base-url: https://query.wikidata.org
+    path: /sparql
+    user-agent: reactive-homework-etl/1.0
+    # Q31629 = "type of sport"
+    query: >-
+      SELECT ?sport ?sportLabel WHERE {
+        ?sport wdt:P31 wd:Q31629 .
+        SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+      } LIMIT 100

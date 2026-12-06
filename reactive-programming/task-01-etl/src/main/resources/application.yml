@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: sports-etl
+  r2dbc:
+    url: r2dbc:h2:mem:///sports;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE
+    username: sa
+    password: ""
+
+etl:
+  # run the ETL on startup; needs a Rakuten application id (free registration at webservice.rakuten.co.jp)
+  enabled: true
+  rakuten:
+    base-url: https://app.rakuten.co.jp
+    path: /services/api/IchibaItem/Search/20220601
+    application-id: ${RAKUTEN_APPLICATION_ID:}
+    keyword: sports
+    hits: 30

@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: secret-providers
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:security}
+    username: ${DB_USERNAME:security}
+    password: ${DB_PASSWORD:security}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+
+app:
+  seed-demo-users: true

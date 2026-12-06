@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Share a secret</title></head>
+<body>
+<h1>Share a secret</h1>
+<p th:if="${error}" th:text="${error}" style="color:#b00"></p>
+<form method="post" th:action="@{/secrets}">
+    <textarea name="text" rows="6" cols="60" maxlength="5000" required></textarea><br>
+    <button type="submit">Create one-time link</button>
+</form>
+<form method="post" th:action="@{/logout}"><button type="submit">Log out</button></form>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Reveal secret</title></head>
+<body>
+<h1>You received a secret</h1>
+<p>After you reveal it, it is deleted and cannot be opened again.</p>
+<form method="post" th:action="@{/secrets/{t}/reveal(t=${token})}"><button type="submit">Reveal</button></form>
+</body>
+</html>

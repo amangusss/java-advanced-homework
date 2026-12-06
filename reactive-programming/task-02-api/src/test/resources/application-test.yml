@@ -1,0 +1,5 @@
+spring:
+  r2dbc:
+    url: r2dbc:h2:mem:///sports-test;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE
+etl:
+  enabled: false

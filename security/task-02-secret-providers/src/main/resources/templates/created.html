@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Link created</title></head>
+<body>
+<h1>One-time link</h1>
+<p>Send this link to the recipient. It works exactly once.</p>
+<p><code id="link" th:text="${link}"></code></p>
+<p><a th:href="@{/}">Create another</a></p>
+</body>
+</html>

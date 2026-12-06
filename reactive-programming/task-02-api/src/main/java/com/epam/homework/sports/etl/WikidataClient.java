@@ -4,6 +4,7 @@ import java.time.Duration;
 import java.util.regex.Pattern;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.client.reactive.JdkClientHttpConnector;
 import org.springframework.stereotype.Component;
 import org.springframework.web.reactive.function.client.WebClient;
 import org.springframework.web.reactive.function.client.WebClientResponseException;
@@ -26,7 +27,10 @@ public class WikidataClient {
 
     @Autowired
     public WikidataClient(WebClient.Builder builder, WikidataProperties properties) {
-        this(builder.baseUrl(properties.baseUrl())
+        // JDK HttpClient instead of the default Reactor Netty: query.wikidata.org answered every Netty request
+        // with 429 (Retry-After 1000) while the same request from the JDK client and curl returned 200
+        this(builder.clientConnector(new JdkClientHttpConnector())
+                .baseUrl(properties.baseUrl())
                 .defaultHeader(HttpHeaders.USER_AGENT, properties.userAgent())
                 .defaultHeader(HttpHeaders.ACCEPT, "application/sparql-results+json")
                 .build(), properties);
